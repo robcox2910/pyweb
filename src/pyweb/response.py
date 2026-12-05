@@ -42,7 +42,7 @@ STATUS_PHRASES: dict[int, str] = {
     400: "Bad Request",
     404: "Not Found",
     405: "Method Not Allowed",
-    413: "Payload Too Large",
+    413: "Content Too Large",
     431: "Request Header Fields Too Large",
     500: "Internal Server Error",
 }
