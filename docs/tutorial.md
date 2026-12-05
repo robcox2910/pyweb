@@ -440,3 +440,13 @@ of them:
   [the async server](concepts/async-server.md).
 
 Or install PyWeb and compare it with yours: `pip install fromscratch-pyweb`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyWeb docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyGit](https://robcox2910.github.io/pygit/tutorial/): you'll build a tiny Git that fingerprints your files, makes commits, shows the history and brings back old versions.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
