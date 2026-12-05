@@ -69,15 +69,20 @@ def serve[T](
     limits: Limits = FAST,
     *,
     access_log: bool = True,
+    deadline: float = WAIT * 2,
 ) -> T:
-    """Start a server on a free port, run ``client`` against it, then close."""
+    """Start a server on a free port, run ``client`` against it, then close.
+
+    ``client`` must finish within ``deadline`` seconds, or it is cancelled
+    and the test fails with ``TimeoutError``.
+    """
 
     async def main() -> T:
         """Run the client with a deadline and always close the server."""
         server = AsyncServer(app, limits=limits, access_log=access_log)
         await server.start(HOST, 0)
         try:
-            async with timeout(WAIT * 2):
+            async with timeout(deadline):
                 return await client(server)
         finally:
             await server.close(grace=GRACE)
