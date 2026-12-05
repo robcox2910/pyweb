@@ -81,5 +81,5 @@ loop for other visitors.
 
 ## Next Up
 
-Back to [Middleware](middleware.md) to wrap every request, static files
-included.
+Logins come next. See [Passwords](passwords.md) for storing passwords
+safely.

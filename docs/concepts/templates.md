@@ -64,6 +64,14 @@ render("Hello, {{ name }}!", {})
 This makes it easy to spot mistakes -- you'll see the raw `{{ name }}`
 in your page instead of a blank space.
 
+## A Word of Warning
+
+`render` puts each value into the page exactly as it is. That is fine
+for text you wrote yourself. If a value came from a visitor, it could
+contain HTML tags that the browser would obey. `html_template` in
+`pyweb.html` is a safer version that changes those characters first; see
+[Escaping](escaping.md).
+
 ## What We Test
 
 - Single and multiple placeholders are replaced.

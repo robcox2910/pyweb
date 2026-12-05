@@ -51,25 +51,25 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
-  - The Async Server: concepts/async-server.md
-  - Caching: concepts/caching.md
-  - Cookies and Sessions: concepts/cookies-and-sessions.md
-  - CSRF Protection: concepts/csrf.md
-  - Escaping: concepts/escaping.md
-  - Handlers and Threads: concepts/handlers-and-threads.md
-  - Keep-Alive: concepts/keep-alive.md
-  - Limits and Timeouts: concepts/limits-and-timeouts.md
-  - Middleware: concepts/middleware.md
-  - Passwords: concepts/passwords.md
   - Requests: concepts/requests.md
   - Responses: concepts/responses.md
-  - Roles: concepts/roles.md
   - Routing: concepts/routing.md
-  - Server-Sent Events: concepts/server-sent-events.md
-  - Server: concepts/server.md
   - Templates: concepts/templates.md
+  - Server: concepts/server.md
+  - The Async Server: concepts/async-server.md
+  - Keep-Alive: concepts/keep-alive.md
+  - Limits and Timeouts: concepts/limits-and-timeouts.md
+  - Handlers and Threads: concepts/handlers-and-threads.md
+  - Middleware: concepts/middleware.md
   - Testing Apps: concepts/testing-apps.md
+  - Server-Sent Events: concepts/server-sent-events.md
   - WebSockets in PyWeb: concepts/websockets-in-pyweb.md
+  - Escaping: concepts/escaping.md
+  - Caching: concepts/caching.md
+  - Passwords: concepts/passwords.md
+  - Cookies and Sessions: concepts/cookies-and-sessions.md
+  - CSRF Protection: concepts/csrf.md
+  - Roles: concepts/roles.md
   - Property Testing: property-testing.md
   # series-nav:start
   - The series:

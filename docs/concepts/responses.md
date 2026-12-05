@@ -33,14 +33,17 @@ Content-Type: text/html
 Content-Length: 42
 ```
 
-Headers tell the browser what kind of content is coming (HTML? JSON?
-an image?) and how big it is.
+Headers tell the browser what kind of content is coming (HTML, the
+language web pages are written in? JSON, a text format for data? an
+image?) and how big it is.
 
 ### 3. The Body
 
 The actual content -- the HTML page, the JSON data, or the image.
 
-Text (like HTML) is turned into bytes using UTF-8 before it's sent. But a
+Computers send everything down the wire as **bytes** (small numbers
+from 0 to 255). Text (like HTML) is turned into bytes using UTF-8, the
+usual rule for turning letters into numbers, before it's sent. But a
 picture isn't text at all -- it's just a long list of numbers -- so PyWeb
 lets a body be raw **bytes** too, and sends them exactly as they are.
 Trying to read a PNG as text would be like trying to read a photo out loud.

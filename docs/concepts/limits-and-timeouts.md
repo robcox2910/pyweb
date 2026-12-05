@@ -123,3 +123,8 @@ differently -- the trick behind "request smuggling":
 - A client that never reads a huge reply is cut off by `write_timeout`.
 - With `max_connections=2`, a third connection gets `503`.
 - A client hanging up mid-request is forgotten quietly.
+
+## Next Up
+
+What if a handler has a slow job to do? See
+[Handlers and Threads](handlers-and-threads.md).

@@ -185,5 +185,5 @@ run(main())
 
 ## Next Up
 
-Forms that change things need one more guard. See
-[CSRF Protection](csrf.md).
+That is the end of Part 2. Go back to the [home page](../index.md) to
+pick another topic, or try the programs in `examples/`.

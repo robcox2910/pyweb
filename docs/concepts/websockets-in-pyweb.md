@@ -184,6 +184,11 @@ the goodbye and keeps going is cancelled when the `grace` period ends.
 - A plain `GET` gets `426` with `Upgrade: websocket`; a broken handshake
   gets `400`; the access log shows the call as `101`.
 
+## Next Up
+
+Visitors can now send us text. Before we put it on a page, see
+[Escaping](escaping.md).
+
 ## See also
 
 - [PyNet: real WebSockets](https://robcox2910.github.io/pynet/concepts/websocket-real/) -- the phone-line machinery that PyWeb borrows for its live calls.
