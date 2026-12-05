@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - The Async Server: concepts/async-server.md
   - Caching: concepts/caching.md
   - Cookies and Sessions: concepts/cookies-and-sessions.md

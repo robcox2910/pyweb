@@ -76,6 +76,10 @@ Or get the whole series at once with `pip install fromscratch-pystack`. To read 
 
 ## Let's Start!
 
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny web server, with
+routing and a 404 page, in about 80 lines of plain Python.
+
 Head to [Requests](concepts/requests.md) to learn how HTTP requests work.
 
 ## Part 2: A Busy Restaurant
