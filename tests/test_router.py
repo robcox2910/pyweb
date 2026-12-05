@@ -111,7 +111,7 @@ class TestPathParameters:
         assert resp.body == "5-10"
 
     def test_param_no_match(self) -> None:
-        """A parameterized route should not match the wrong structure."""
+        """A parameterised route should not match the wrong structure."""
         router = Router()
         router.add_route("GET", "/users/<id>", lambda _r: text_response("ok"))
         resp = router.dispatch(_make_request("GET", "/posts/42"))

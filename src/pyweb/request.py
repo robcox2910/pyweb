@@ -91,7 +91,7 @@ def parse_request(raw: str) -> Request:
         msg = "Empty request"
         raise ParseError(msg)
 
-    # Normalize line endings to \n for consistent parsing.
+    # Normalise line endings to \n for consistent parsing.
     normalized = raw.replace("\r\n", "\n")
 
     # Split headers from body (separated by blank line).

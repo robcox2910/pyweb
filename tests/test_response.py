@@ -1,7 +1,7 @@
 """Tests for HTTP response building.
 
 A response is the reply letter. These tests verify that responses
-are built and serialized correctly.
+are built and serialised correctly.
 """
 
 from pyweb.http1 import STATUS_REASONS
@@ -22,10 +22,10 @@ STATUS_413 = 413
 
 
 class TestResponseSerialization:
-    """Verify response serialization to bytes."""
+    """Verify response serialisation to bytes."""
 
     def test_basic_response(self) -> None:
-        """A basic response should serialize with status line and body."""
+        """A basic response should serialise with status line and body."""
         resp = Response(status=STATUS_200, body="Hello")
         raw = resp.to_bytes()
         assert b"HTTP/1.1 200 OK" in raw
