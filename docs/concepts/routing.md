@@ -32,7 +32,7 @@ There are two ways to register a route:
 
 ```python
 from pyweb.router import Router
-from pyweb.response import html_response
+from pyweb.response import html_response, json_response
 
 router = Router()
 

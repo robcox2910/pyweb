@@ -4,7 +4,9 @@ A response is the reply letter. These tests verify that responses
 are built and serialized correctly.
 """
 
+from pyweb.http1 import STATUS_REASONS
 from pyweb.response import (
+    STATUS_PHRASES,
     Response,
     StatusCode,
     html_response,
@@ -16,6 +18,7 @@ from pyweb.response import (
 
 STATUS_200 = 200
 STATUS_404 = 404
+STATUS_413 = 413
 
 
 class TestResponseSerialization:
@@ -98,3 +101,8 @@ class TestStatusCode:
     def test_not_found_code(self) -> None:
         """404 should be NOT_FOUND."""
         assert StatusCode.NOT_FOUND == STATUS_404
+
+    def test_413_phrase_matches_rfc_9110(self) -> None:
+        """413 should be called Content Too Large, the same as the async server."""
+        assert STATUS_PHRASES[STATUS_413] == "Content Too Large"
+        assert STATUS_PHRASES[STATUS_413] == STATUS_REASONS[STATUS_413]

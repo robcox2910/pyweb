@@ -107,7 +107,7 @@ everyone else. So the server protects itself:
   (`CLIENT_TIMEOUT`, 5 seconds). If they stand silently at the counter, we
   politely show them out so the queue keeps moving.
 - **The endless letter.** Headers bigger than 16 KB get `431 Request Header
-  Fields Too Large`; a body bigger than 1 MB gets `413 Payload Too Large` --
+  Fields Too Large`; a body bigger than 1 MB gets `413 Content Too Large` --
   answered *before* we try to read it all into memory.
 
 Real servers like nginx do all of these too (and serve many visitors at
@@ -128,5 +128,6 @@ once, which is a lesson for another day).
 
 You've built a complete web server from scratch! It can parse HTTP
 requests, route URLs, render templates, serve static files, and
-send responses. That's the same thing nginx, Apache, and Flask do --
-just simpler and built for learning.
+send responses. Real web servers like nginx and Apache do those same
+jobs, and a web framework like Flask gives you routing and templates
+on top of a server. Ours is just simpler and built for learning.
