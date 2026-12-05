@@ -40,6 +40,8 @@ STALL_BUDGET = 0.5
 HEAD_LIMIT = 1024
 MAX_CONNECTIONS = 2
 BIG_BODY = 64 * 1024 * 1024
+POLL = 0.01
+CUT_OFF_DEADLINE = 5.0  # well inside pytest-timeout's 10 s
 
 
 def hello_app() -> App:
@@ -345,12 +347,20 @@ class TestTimeouts:
         assert reply.status == TIMEOUT
 
     def test_client_that_never_reads_is_cut_off(self) -> None:
-        """Drop a connection whose client stops reading a big response."""
+        """Drop a connection whose client stops reading a big response.
+
+        The server's ``write_timeout`` stays short, but the test does not
+        guess how long building and copying the big body takes: on a busy
+        machine that alone can eat a fixed sleep. It waits until the
+        handler has run, then polls for the drop with a generous deadline.
+        """
         app = App()
+        answered = Event()
 
         @app.get("/big")
         def big(_request: HttpRequest) -> HttpResponse:  # pyright: ignore[reportUnusedFunction]
             """Answer with far more than the socket buffers hold."""
+            answered.set()
             return HttpResponse(body=b"x" * BIG_BODY)
 
         limits = Limits(write_timeout=SHORT)
@@ -359,11 +369,13 @@ class TestTimeouts:
             """Ask for the big page, never read, wait for the server to give up."""
             _reader, writer = await connect(server)
             await send(writer, b"GET /big HTTP/1.1\r\n\r\n")
-            await sleep(STALL_BUDGET)
+            await answered.wait()
+            while server.connection_count:
+                await sleep(POLL)
             writer.close()
             return server.connection_count
 
-        assert serve(app, client, limits) == 0
+        assert serve(app, client, limits, deadline=CUT_OFF_DEADLINE) == 0
 
 
 class TestErrors:
