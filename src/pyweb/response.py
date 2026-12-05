@@ -115,10 +115,10 @@ def json_response(
 ) -> Response:
     """Create a JSON response.
 
-    Accepts a dict, list, or pre-serialized string.
+    Accepts a dict, list, or pre-serialised string.
 
     Args:
-        body: The JSON data (dict/list will be serialized automatically).
+        body: The JSON data (dict/list will be serialised automatically).
         status: The HTTP status code.
 
     """

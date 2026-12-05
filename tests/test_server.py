@@ -85,7 +85,7 @@ class TestHandleRequest:
 
 
 class TestReadRequest:
-    """Verify full-request reading over a socket (honors Content-Length)."""
+    """Verify full-request reading over a socket (honours Content-Length)."""
 
     def test_reads_body_larger_than_buffer(self) -> None:
         """A body bigger than one recv buffer must not be truncated."""

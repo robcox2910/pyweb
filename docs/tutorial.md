@@ -24,7 +24,7 @@ your browser can visit it.
 
 Make a new file called `tiny_web.py` and build it up as you go.
 
-## Step 1: Read the letter
+## Step 1: Read the Letter
 
 This is what a browser sends when it asks for the `/about` page:
 
@@ -77,7 +77,7 @@ GET /about
 {'host': 'example.com', 'accept': 'text/html'}
 ```
 
-## Step 2: Write the reply
+## Step 2: Write the Reply
 
 A response looks a lot like a request. The first line is the status
 line: the HTTP version, a status code and a few words saying what the
@@ -127,7 +127,7 @@ print(make_response(200, "Hi!"))
 b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 3\r\nConnection: close\r\n\r\nHi!'
 ```
 
-## Step 3: The mailroom
+## Step 3: The Mailroom
 
 Now the server needs to decide who answers each letter. In a big office
 the mailroom sorts letters by room number. Your server sorts requests by
@@ -189,7 +189,7 @@ print(handle(b"hello there\r\n\r\n").split(b"\r\n")[0].decode())
 HTTP/1.1 400 Bad Request
 ```
 
-## Step 4: Open the door
+## Step 4: Open the Door
 
 So far no browser can reach your server. To fix that you need a socket,
 which is like the letterbox in the post office door. Add `import socket`
@@ -249,7 +249,7 @@ def serve(port=8000):
                     pass  # The browser hung up or went quiet, so move on.
 ```
 
-## The whole program
+## The Whole Program
 
 Here's everything together. The demo at the bottom doesn't start the
 server. It hands `handle` four requests typed out by hand and prints
@@ -412,7 +412,7 @@ the terminal as it arrives. You may see the browser ask for
 Your server doesn't have one, so it says 404. Press Ctrl+C when you've
 finished.
 
-## Make it better
+## Make It Better
 
 Your server works, but it has some gaps that real servers have to fill.
 PyWeb, the full project these docs describe, shows how to fill several
