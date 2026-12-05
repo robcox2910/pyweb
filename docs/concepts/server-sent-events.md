@@ -1,3 +1,8 @@
+---
+title: "Server-sent events: the radio station"
+description: "How a server keeps sending news to a page that is already open, using server-sent events in PyWeb."
+---
+
 # Server-Sent Events
 
 ## The Radio Station
@@ -171,7 +176,7 @@ source is closed straight away.
 - `TestClient.stream(path, count=...)` collects events without a socket
   and then closes the source.
 
-## Next Up
+## What's Next
 
 Need messages going **both** ways, like a phone call instead of a
 radio? That is what [WebSockets](websockets-in-pyweb.md) are for.

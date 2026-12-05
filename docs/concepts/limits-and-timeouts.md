@@ -1,3 +1,8 @@
+---
+title: "Limits and timeouts: polite rules for everyone"
+description: "How PyWeb limits request sizes, connection counts and waiting time so one visitor can't hold up everyone else."
+---
+
 # Limits and Timeouts
 
 ## The Post Office Rules
@@ -124,7 +129,7 @@ differently -- the trick behind "request smuggling":
 - With `max_connections=2`, a third connection gets `503`.
 - A client hanging up mid-request is forgotten quietly.
 
-## Next Up
+## What's Next
 
 What if a handler has a slow job to do? See
 [Handlers and Threads](handlers-and-threads.md).

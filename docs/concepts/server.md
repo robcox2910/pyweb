@@ -1,3 +1,8 @@
+---
+title: "Server: the post office"
+description: "How PyWeb's simple server opens a port, reads each request, sends a reply, serves static files and copes with rude visitors."
+---
+
 # Server
 
 ## The Post Office
@@ -46,9 +51,9 @@ Visit `http://127.0.0.1:8000` in your browser and you'll see your page!
 
 ## What's a Port?
 
-Think of the server's address like a big apartment building. The **IP
+Think of the server's address like a big block of flats. The **IP
 address** (127.0.0.1) is the street address, and the **port** (8000)
-is the apartment number. Many servers can run on the same computer,
+is the flat number. Many servers can run on the same computer,
 each on a different port.
 
 - Port 80 = the standard "front door" for websites
@@ -68,19 +73,44 @@ PyWeb can serve files directly from a folder -- HTML pages, CSS
 stylesheets, images, and JavaScript:
 
 ```python
+from pathlib import Path
+
+from pyweb.request import parse_request
+from pyweb.router import Router
+
+Path("public").mkdir(exist_ok=True)
+Path("public/style.css").write_text("h1 { color: purple; }\n")
+
+router = Router()
 router.static("/static", "./public")
+
+reply = router.dispatch(parse_request("GET /static/style.css HTTP/1.1\r\n\r\n"))
+print(reply.status, reply.headers["Content-Type"])
+print(reply.body.decode())
 ```
 
-Now files in the `./public` folder are accessible at `/static/style.css`,
-`/static/logo.png`, etc.
+Output:
+
+```
+200 text/css
+h1 { color: purple; }
+```
+
+The example makes a `public` folder with one stylesheet in it, then asks
+for it the way a browser would. Every file in the `./public` folder is
+now reachable at `/static/<its name>`, such as `/static/style.css` or
+`/static/logo.png`. The body comes back as bytes, so `.decode()` turns it
+into text to print.
 
 Under the hood, `router.static(...)` registers a wildcard route
 (`GET /static/*`) so that every sub-path -- not just `/static` exactly --
 routes to the file server. If you prefer the explicit form:
 
 ```python
+from pyweb.router import Router
 from pyweb.static import serve_static
 
+router = Router()
 router.add_route("GET", "/static/*", serve_static("./public"))
 ```
 
@@ -126,7 +156,7 @@ visitors at once. Part 2 of these lessons, starting with
   a client that never speaks, oversized headers (431) and an oversized
   body (413) -- and keeps serving the next visitor.
 
-## What's Next?
+## What's Next
 
 You've built a complete web server from scratch! It can parse HTTP
 requests, route URLs, render templates, serve static files, and

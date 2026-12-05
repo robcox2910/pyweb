@@ -1,3 +1,8 @@
+---
+title: "The async server: one shopkeeper, many counters"
+description: "How PyWeb's async server looks after many connections at once on PyNet's event loop, adds the right headers and closes up gracefully."
+---
+
 # The Async Server
 
 ## One Shopkeeper, Many Counters
@@ -144,6 +149,6 @@ off with `AsyncServer(app, access_log=False)`.
   safe, even when the first close's shutdown raised.
 - The access log line has the right shape and never includes the query.
 
-## Next Up
+## What's Next
 
 How can one connection carry many requests? See [Keep-Alive](keep-alive.md).

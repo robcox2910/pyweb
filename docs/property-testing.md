@@ -1,3 +1,8 @@
+---
+title: "Property testing PyWeb"
+description: "How PyWeb checks its HTTP parsing and routing with Hypothesis: properties over many random requests, a model to compare against, and a bug the tests found."
+---
+
 # Property Testing (Every Letter Gets Sorted)
 
 ## The Post Office Inspector

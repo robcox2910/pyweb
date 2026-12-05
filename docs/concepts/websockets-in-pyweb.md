@@ -1,3 +1,8 @@
+---
+title: "WebSockets in PyWeb: the phone line"
+description: "How a WebSocket keeps a two-way line open between the browser and the server, and how PyWeb handles one."
+---
+
 # WebSockets in PyWeb
 
 ## A Phone Call Instead of Letters
@@ -184,11 +189,11 @@ the goodbye and keeps going is cancelled when the `grace` period ends.
 - A plain `GET` gets `426` with `Upgrade: websocket`; a broken handshake
   gets `400`; the access log shows the call as `101`.
 
-## Next Up
+## See Also
+
+- [PyNet: real WebSockets](https://robcox2910.github.io/pynet/concepts/websocket-real/) -- the phone-line machinery that PyWeb borrows for its live calls.
+
+## What's Next
 
 Visitors can now send us text. Before we put it on a page, see
 [Escaping](escaping.md).
-
-## See also
-
-- [PyNet: real WebSockets](https://robcox2910.github.io/pynet/concepts/websocket-real/) -- the phone-line machinery that PyWeb borrows for its live calls.

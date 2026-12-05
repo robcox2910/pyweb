@@ -1,6 +1,8 @@
 # PyWeb
 
-An educational HTTP web server built from scratch in Python.
+Build your own HTTP web server, with routing, templates and static files, from scratch in Python.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 Every time you visit a website, your browser sends a letter to a server
 and gets a reply. PyWeb is that server -- built from scratch so you can
@@ -138,7 +140,7 @@ More programs live in `examples/`: `async_hello.py`, `sse_clock.py`,
 `ws_echo_page.py` and `login_demo.py`. The step-by-step lessons start at
 "Part 2: A Busy Restaurant" in [docs/index.md](docs/index.md).
 
-### Developing alongside a sibling
+### Developing Alongside a Sibling
 
 PyWeb uses PyNet and PyCrypt from PyPI (`fromscratch-pynet` and
 `fromscratch-pycrypt`). To work on a sibling

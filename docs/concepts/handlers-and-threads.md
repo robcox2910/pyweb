@@ -1,3 +1,8 @@
+---
+title: "Handlers and threads: the slow kitchen job"
+description: "How async handlers share the event loop, and how PyWeb runs plain, slow handlers on a thread so they don't block other visitors."
+---
+
 # Handlers and Threads
 
 ## One Waiter, Many Tables
@@ -20,7 +25,7 @@ There are three kinds of handler, and they treat the waiter differently:
 | **plain** | `def` | Cooks it *personally*, right now, start to finish. |
 | **blocking** | `def` with `blocking=True` | Hands it to a helper in the back kitchen (a thread) and keeps serving. |
 
-## Warning: a plain `def` handler blocks everyone
+## Warning: A Plain `def` Handler Blocks Everyone
 
 > **While a plain `def` handler runs, nobody else is served. At all.**
 >
@@ -145,10 +150,10 @@ headers and throws the body away.
   `GET, HEAD`; `HEAD` gets `GET`'s headers with an empty body.
 - Startup hooks run in order, shutdown hooks in reverse.
 
-## Next Up
-
-Want to do something for *every* request? See [Middleware](middleware.md).
-
-## See also
+## See Also
 
 - [PyNet: the event loop](https://robcox2910.github.io/pynet/concepts/event-loop/) -- the loop PyWeb runs on, built from scratch.
+
+## What's Next
+
+Want to do something for *every* request? See [Middleware](middleware.md).

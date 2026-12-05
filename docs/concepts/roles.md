@@ -1,3 +1,8 @@
+---
+title: "Roles: backstage passes"
+description: "How PyWeb checks a logged-in visitor's role before letting them into special pages."
+---
+
 # Roles
 
 ## Backstage Passes
@@ -183,7 +188,7 @@ run(main())
 - `@require` above `@app.get` or `@app.websocket` raises `TypeError` when
   the module is loaded; the right order guards the route.
 
-## Next Up
+## What's Next
 
 That is the end of Part 2. Go back to the [home page](../index.md) to
 pick another topic, or try the programs in `examples/`.

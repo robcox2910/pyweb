@@ -1,3 +1,8 @@
+---
+title: "Responses: writing the reply"
+description: "How a web server writes an HTTP response: status codes, headers and a body, and PyWeb's helpers for HTML, JSON and text."
+---
+
 # Responses
 
 ## The Reply Letter
@@ -33,9 +38,9 @@ Content-Type: text/html
 Content-Length: 42
 ```
 
-Headers tell the browser what kind of content is coming (HTML, the
-language web pages are written in? JSON, a text format for data? an
-image?) and how big it is.
+Headers tell the browser what kind of content is coming and how big it
+is. The content might be HTML (the language web pages are written in),
+JSON (a text format for data) or an image.
 
 ### 3. The Body
 
@@ -51,29 +56,49 @@ Trying to read a PNG as text would be like trying to read a photo out loud.
 ## Building Responses in PyWeb
 
 ```python
-from pyweb.response import html_response, json_response, text_response, not_found
+from pyweb.response import html_response, json_response, not_found, text_response
 
-# HTML page
-resp = html_response("<h1>Hello!</h1>")
+page = html_response("<h1>Hello!</h1>")
+print(page.status, page.headers["Content-Type"])
 
-# JSON API response
-resp = json_response({"name": "Pikachu", "power": 55})
+api = json_response({"name": "Pikachu", "power": 55})
+print(api.status, api.headers["Content-Type"], api.body)
 
-# Plain text
-resp = text_response("Just some text")
+text = text_response("Just some text")
+print(text.status, text.headers["Content-Type"])
 
-# 404 error page
-resp = not_found("That page doesn't exist")
+missing = not_found("No such page")
+print(missing.status, missing.body)
+
+print(page.to_bytes().decode())
 ```
+
+Output:
+
+```
+200 text/html; charset=utf-8
+200 application/json {"name": "Pikachu", "power": 55}
+200 text/plain
+404 <h1>404</h1><p>No such page</p>
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 15
+
+<h1>Hello!</h1>
+```
+
+Each helper sets the right `Content-Type` for you. `to_bytes()` turns
+the reply into the exact text that goes down the wire, and it works out
+`Content-Length` (the size of the body in bytes) by itself.
 
 ## What We Test
 
-- Responses serialize to valid HTTP bytes.
+- Responses serialise to valid HTTP bytes.
 - Content-Length is calculated automatically.
 - Helper functions set the right Content-Type.
 - Status codes map to the right phrases.
 
-## Next Up
+## What's Next
 
 We can read letters and write replies. But how does the server know
 *which* reply to send? Head to [Routing](routing.md).

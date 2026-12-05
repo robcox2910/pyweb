@@ -1,3 +1,8 @@
+---
+title: "CSRF protection: the forged permission slip"
+description: "How another website can trick a browser into sending a request, and how PyWeb's CSRF tokens stop it."
+---
+
 # CSRF Protection
 
 ## The Forged Permission Slip
@@ -206,6 +211,6 @@ house" here; `101` means "put through".)
 - Walking through every flow at `DEBUG` logging, no password, token,
   cookie value or CSRF token appears in any log record.
 
-## Next Up
+## What's Next
 
 Some pages are for special people only. See [Roles](roles.md).

@@ -1,3 +1,8 @@
+---
+title: "Testing apps: practising without customers"
+description: "How to test a PyWeb app with its test client, without starting a real server or opening a port."
+---
+
 # Testing Apps
 
 ## The Flight Simulator
@@ -109,7 +114,7 @@ Remember that the client's methods are `async`: run your test inside
   forgets cookies deleted with `Max-Age=0`.
 - `stream` takes the first `count` events, then closes the source.
 
-## Next Up
+## What's Next
 
 How can the server keep sending news to a page that is already open? See
 [Server-Sent Events](server-sent-events.md).

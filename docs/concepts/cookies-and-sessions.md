@@ -1,3 +1,8 @@
+---
+title: "Cookies and sessions: the wristband"
+description: "How a signed cookie lets a website remember a visitor between requests, and how PyWeb keeps sessions."
+---
+
 # Cookies and Sessions
 
 ## The Theme-Park Wristband
@@ -67,7 +72,7 @@ variable) and never printed or logged.
 - Tokens expire with a fake clock; far-future tokens are refused.
 - Short secrets are refused; CSRF compare handles `None` and empty.
 
-## Next Up
+## What's Next
 
 A session cookie travels with every request, even ones another website
 tricked the browser into sending. See [CSRF Protection](csrf.md) for the
