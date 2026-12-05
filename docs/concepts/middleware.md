@@ -1,3 +1,8 @@
+---
+title: "Middleware: passing the parcel"
+description: "How middleware wraps every request and response in PyWeb, for jobs like checking visitors, adding headers and timing requests."
+---
+
 # Middleware
 
 ## Passing the Parcel
@@ -119,7 +124,7 @@ JSON or HTML, just like a handler's.)
   on the same connection still works.
 - Middleware can add headers to the outgoing response.
 
-## Next Up
+## What's Next
 
 How do you check all this works without starting a real server? See
 [Testing Apps](testing-apps.md).

@@ -1,3 +1,8 @@
+---
+title: "Caching: remembering the answer"
+description: "How ETags and Cache-Control let a browser keep files it already has, so PyWeb doesn't send them twice."
+---
+
 # Caching
 
 ## "I Already Have That One"
@@ -79,7 +84,7 @@ loop for other visitors.
 - Binary files arrive byte for byte; `HEAD` has headers but no body.
 - Encoded traversal, dotfiles and outside symlinks are all `404`.
 
-## Next Up
+## What's Next
 
 Logins come next. See [Passwords](passwords.md) for storing passwords
 safely.

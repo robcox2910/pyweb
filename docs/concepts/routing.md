@@ -1,3 +1,8 @@
+---
+title: "Routing: the mailroom"
+description: "How a router sends each web address to the function that answers it, with path parameters, 404 and 405 answers, and which route wins."
+---
+
 # Routing
 
 ## The Mailroom
@@ -28,11 +33,12 @@ Request: GET /about
 
 There are two ways to register a route:
 
-### 1. Using decorators (the easy way)
+### 1. Using Decorators (the Easy Way)
 
 ```python
-from pyweb.router import Router
+from pyweb.request import parse_request
 from pyweb.response import html_response, json_response
+from pyweb.router import Router
 
 router = Router()
 
@@ -47,15 +53,42 @@ def about(request):
 @router.post("/api/message")
 def create_message(request):
     return json_response({"status": "received"})
+
+reply = router.dispatch(parse_request("GET /about HTTP/1.1\r\n\r\n"))
+print(reply.status, reply.body)
 ```
 
-### 2. Using add_route (the explicit way)
+Output:
+
+```
+200 <h1>About Us</h1>
+```
+
+`router.dispatch(request)` is what the server calls for every request:
+it finds the matching handler and returns that handler's response.
+
+### 2. Using `add_route` (the Explicit Way)
 
 ```python
+from pyweb.request import parse_request
+from pyweb.response import html_response
+from pyweb.router import Router
+
+router = Router()
+
 def contact_handler(request):
     return html_response("<h1>Contact Us</h1>")
 
 router.add_route("GET", "/contact", contact_handler)
+
+reply = router.dispatch(parse_request("GET /contact HTTP/1.1\r\n\r\n"))
+print(reply.status, reply.body)
+```
+
+Output:
+
+```
+200 <h1>Contact Us</h1>
 ```
 
 ## What Happens When No Route Matches?
@@ -69,13 +102,37 @@ it returns **405 Method Not Allowed**.
 You can put variables in the path using `<angle_brackets>`:
 
 ```python
+from pyweb.request import parse_request
+from pyweb.response import html_response
+from pyweb.router import Router
+
+router = Router()
+
 @router.get("/users/<id>")
 def get_user(request):
     user_id = request.params["id"]
     return html_response(f"<h1>User {user_id}</h1>")
+
+reply = router.dispatch(parse_request("GET /users/42 HTTP/1.1\r\n\r\n"))
+print(reply.status, reply.body)
+
+for raw in ["GET /nonexistent HTTP/1.1\r\n\r\n", "POST /users/42 HTTP/1.1\r\n\r\n"]:
+    reply = router.dispatch(parse_request(raw))
+    print(reply.status, reply.headers.get("Allow"))
 ```
 
-Visiting `/users/42` sets `request.params["id"]` to `"42"`.
+Output:
+
+```
+200 <h1>User 42</h1>
+404 None
+405 GET
+```
+
+Visiting `/users/42` sets `request.params["id"]` to `"42"`. The last two
+lines show the misses: `/nonexistent` gets `404` with no `Allow` header
+(so `None`), and a `POST` to a `GET`-only path gets `405` with an
+`Allow` header listing the methods that would work.
 
 ## Which Route Wins?
 
@@ -103,6 +160,14 @@ print(table.match("GET", "/users/bob").value)  # any user
 print(table.match("GET", "/users/new").value)  # any user: "users" beats <section>
 ```
 
+Output:
+
+```
+just me
+any user
+any user
+```
+
 When nothing fits, the answer is `404`. When the path fits but only for
 other methods, it's `405`, and the answer lists those methods (a `GET`
 route answers `HEAD` too).
@@ -115,7 +180,7 @@ route answers `HEAD` too).
 - Multiple routes work together.
 - Decorators register routes correctly.
 
-## Next Up
+## What's Next
 
 We can serve different pages for different URLs. But what if we
 want to put real data into our HTML? Head to [Templates](templates.md).

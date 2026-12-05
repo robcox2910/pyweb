@@ -1,3 +1,8 @@
+---
+title: "Passwords: keeping secrets secret"
+description: "How PyWeb stores passwords safely with salted, slow hashes, and locks a username after too many wrong guesses."
+---
+
 # Passwords
 
 ## The Fingerprint Card
@@ -70,9 +75,7 @@ of 100 000.)
 - Four threads hammering the throttle raise no errors, and 16 parallel
   wrong guesses check exactly 5 passwords before the lockout.
 
-## Next Up
+## What's Next
 
 Logged-in visitors need to be remembered. See
 [Cookies and Sessions](cookies-and-sessions.md).
-
-Once visitors can log in, decide where they may go: see [Roles](roles.md).

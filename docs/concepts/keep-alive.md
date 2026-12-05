@@ -1,3 +1,8 @@
+---
+title: "Keep-alive: one connection, many requests"
+description: "How HTTP keep-alive lets a browser send many requests down one connection, and when PyWeb closes it."
+---
+
 # Keep-Alive
 
 ## "Anything Else?"
@@ -109,7 +114,7 @@ A client may even send two requests at once without waiting
 - An idle keep-alive connection closes after `keepalive_timeout` without
   sending anything.
 
-## Next Up
+## What's Next
 
 What stops someone from standing at the window forever, or ordering a
 million scoops? See [Limits and Timeouts](limits-and-timeouts.md).

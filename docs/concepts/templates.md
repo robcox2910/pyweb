@@ -1,3 +1,8 @@
+---
+title: "Templates: form letters with blanks"
+description: "How a template fills the blanks in an HTML page with real data, from a string or from a file."
+---
+
 # Templates
 
 ## Form Letters with Blanks
@@ -20,9 +25,15 @@ from pyweb.template import render
 
 html = render(
     "<h1>Hello, {{ name }}!</h1><p>Your score: {{ score }}</p>",
-    {"name": "Alice", "score": 95}
+    {"name": "Alice", "score": 95},
 )
-# Result: "<h1>Hello, Alice!</h1><p>Your score: 95</p>"
+print(html)
+```
+
+Output:
+
+```
+<h1>Hello, Alice!</h1><p>Your score: 95</p>
 ```
 
 The engine finds every `{{ word }}` and replaces it with the matching
@@ -30,35 +41,61 @@ value from the context dictionary.
 
 ## Using Template Files
 
-Instead of writing HTML in your Python code, you can put it in a file:
+Instead of writing HTML in your Python code, you can put it in a file.
+This example first makes a `templates` folder with a `greeting.html`
+file inside it, then fills in the blanks from that file:
 
-**templates/greeting.html:**
-```html
-<html>
+```python
+from pathlib import Path
+
+from pyweb.template import render_file
+
+Path("templates").mkdir(exist_ok=True)
+Path("templates/greeting.html").write_text(
+    """<html>
 <body>
     <h1>Hello, {{ name }}!</h1>
     <p>Welcome to {{ site_name }}.</p>
 </body>
 </html>
-```
-
-**Python code:**
-```python
-from pyweb.template import render_file
+"""
+)
 
 html = render_file("templates/greeting.html", {
     "name": "Alice",
-    "site_name": "PyWeb"
+    "site_name": "PyWeb",
 })
+print(html)
 ```
+
+Output:
+
+```
+<html>
+<body>
+    <h1>Hello, Alice!</h1>
+    <p>Welcome to PyWeb.</p>
+</body>
+</html>
+```
+
+In a real project you would make `templates/greeting.html` in your
+editor once, and keep it next to your code.
 
 ## What Happens to Missing Values?
 
 If a placeholder has no matching key in the context, it stays as-is:
 
 ```python
-render("Hello, {{ name }}!", {})
-# Result: "Hello, {{ name }}!"
+from pyweb.template import render
+
+print(render("Hello, {{ name }}!", {}))
+```
+
+Output:
+
+```
+Hello, {{ name }}!
 ```
 
 This makes it easy to spot mistakes -- you'll see the raw `{{ name }}`
@@ -80,7 +117,7 @@ contain HTML tags that the browser would obey. `html_template` in
 - Extra whitespace inside `{{ }}` is handled.
 - Template files are loaded and rendered.
 
-## Next Up
+## What's Next
 
 We have all the pieces -- parsing requests, building responses,
 routing URLs, and rendering templates. Now we need to put them all

@@ -13,3 +13,5 @@ src/pyweb/_version.py
 site/
 .superpowers/
 .hypothesis/
+/templates/
+/public/

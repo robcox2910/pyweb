@@ -1,3 +1,8 @@
+---
+title: "Escaping: keeping tricks out of the page"
+description: "How escaping turns a visitor's text into harmless characters before it goes into an HTML page."
+---
+
 # Escaping
 
 ## The Name Tag Sticker
@@ -56,7 +61,7 @@ missing: 'nme'
 - Missing names and unknown filters fail loudly.
 - Inserted values are not expanded a second time.
 
-## Next Up
+## What's Next
 
 Pages need files too. See [Caching](caching.md) for serving CSS and
 images without sending them twice.
