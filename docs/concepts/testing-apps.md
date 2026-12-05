@@ -108,3 +108,8 @@ Remember that the client's methods are `async`: run your test inside
 - The cookie jar stores cookies from `Set-Cookie`, sends them back, and
   forgets cookies deleted with `Max-Age=0`.
 - `stream` takes the first `count` events, then closes the source.
+
+## Next Up
+
+How can the server keep sending news to a page that is already open? See
+[Server-Sent Events](server-sent-events.md).

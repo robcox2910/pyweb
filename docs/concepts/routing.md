@@ -52,6 +52,9 @@ def create_message(request):
 ### 2. Using add_route (the explicit way)
 
 ```python
+def contact_handler(request):
+    return html_response("<h1>Contact Us</h1>")
+
 router.add_route("GET", "/contact", contact_handler)
 ```
 

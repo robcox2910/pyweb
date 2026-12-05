@@ -3,7 +3,9 @@
 ## The Incoming Letter
 
 Every time your browser visits a website, it sends a **letter** to the
-server. This letter is called an HTTP **request**. Just like a real
+server. This letter is called an HTTP **request**. HTTP (HyperText
+Transfer Protocol) is the set of rules browsers and servers agree on, so
+they can understand each other's letters. Just like a real
 letter, it has three parts:
 
 ### 1. The Request Line (the envelope)
@@ -44,6 +46,9 @@ Content-Type: application/json
 
 {"username": "alice", "password": "secret"}
 ```
+
+This body is written in JSON (JavaScript Object Notation), a simple text
+format for data that looks a lot like a Python dictionary.
 
 GET requests usually have no body. POST requests usually do.
 

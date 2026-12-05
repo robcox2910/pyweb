@@ -12,7 +12,8 @@ at this address." The server reads the letter, finds the right page,
 and sends back a **reply**.
 
 That's a **web server** -- a post office that receives letters
-(requests) and sends back replies (responses).
+(requests) and sends back replies (responses). The rules for writing
+these letters are called HTTP (HyperText Transfer Protocol).
 
 ```
 Your Browser                    Web Server
@@ -80,7 +81,14 @@ Want to build one yourself first? The
 [step-by-step tutorial](tutorial.md) has you write a tiny web server, with
 routing and a 404 page, in about 80 lines of plain Python.
 
-Head to [Requests](concepts/requests.md) to learn how HTTP requests work.
+Part 1 builds a simple web server that serves one visitor at a time.
+Read these in order:
+
+1. [Requests](concepts/requests.md) -- reading the incoming letter
+2. [Responses](concepts/responses.md) -- writing the reply
+3. [Routing](concepts/routing.md) -- the mailroom
+4. [Templates](concepts/templates.md) -- form letters with blanks
+5. [Server](concepts/server.md) -- the post office itself
 
 ## Part 2: A Busy Restaurant
 

@@ -86,13 +86,14 @@ router.add_route("GET", "/static/*", serve_static("./public"))
 
 ## Logging
 
-Every request is logged so you can see what is happening:
+Every request is logged so you can see what is happening. The server
+prints the request's first line and the status code it answered with:
 
 ```
-GET / -> 200 OK
-GET /about -> 200 OK
-GET /missing -> 404 Not Found
-POST /api/data -> 201 Created
+GET / HTTP/1.1 -> 200
+GET /about HTTP/1.1 -> 200
+GET /missing HTTP/1.1 -> 404
+POST /api/data HTTP/1.1 -> 201
 ```
 
 ## Surviving Rude Visitors
@@ -110,8 +111,9 @@ everyone else. So the server protects itself:
   Fields Too Large`; a body bigger than 1 MB gets `413 Content Too Large` --
   answered *before* we try to read it all into memory.
 
-Real servers like nginx do all of these too (and serve many visitors at
-once, which is a lesson for another day).
+Real servers like nginx do all of these too, and they serve many
+visitors at once. Part 2 of these lessons, starting with
+[The Async Server](async-server.md), shows how.
 
 ## What We Test
 
@@ -131,3 +133,6 @@ requests, route URLs, render templates, serve static files, and
 send responses. Real web servers like nginx and Apache do those same
 jobs, and a web framework like Flask gives you routing and templates
 on top of a server. Ours is just simpler and built for learning.
+
+Next, see how one server can look after many visitors at once in
+[The Async Server](async-server.md).

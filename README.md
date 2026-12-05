@@ -45,7 +45,14 @@ Server(router).serve_forever()
 
 ## Quick Start
 
+To run the examples and tests you need a copy of the code and
+[uv](https://docs.astral.sh/uv/getting-started/installation/), the tool
+this project uses to manage Python packages:
+
 ```bash
+git clone https://github.com/robcox2910/pyweb.git
+cd pyweb
+
 # Install dependencies
 uv sync --all-extras
 

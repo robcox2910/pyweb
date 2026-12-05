@@ -69,5 +69,6 @@ variable) and never printed or logged.
 
 ## Next Up
 
-Keep guessers out too: see [Passwords](passwords.md) for hashing and the
-login throttle.
+A session cookie travels with every request, even ones another website
+tricked the browser into sending. See [CSRF Protection](csrf.md) for the
+fix.
