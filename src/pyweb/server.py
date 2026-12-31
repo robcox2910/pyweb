@@ -14,6 +14,9 @@ import socket
 import sys
 import threading
 
+from pynet.http1 import HttpParseError
+from pynet.http1 import content_length as agreed_length
+
 from pyweb.errors import ParseError
 from pyweb.request import parse_request
 from pyweb.response import STATUS_PHRASES, Response, StatusCode, html_response
@@ -37,7 +40,6 @@ MAX_BODY_BYTES = 1024 * 1024
 # Only spaces and tabs pad a header value. A bare strip() would also remove
 # look-alike blanks such as "\x0b", which another server might not ignore.
 _PADDING = " \t"
-_MAX_LENGTH_DIGITS = 18
 
 
 class RequestRefusedError(Exception):
@@ -73,18 +75,15 @@ def _content_length(header_text: str) -> int:
             the trick behind "request smuggling".
 
     """
-    tokens: list[str] = []
+    values: list[str] = []
     for line in header_text.replace("\r\n", "\n").split("\n"):
         name, sep, value = line.partition(":")
         if sep and name.strip(_PADDING).lower() == "content-length":
-            tokens.extend(t.strip(_PADDING) for t in value.split(","))
-    if not tokens:
-        return 0
-    if not all(t.isascii() and t.isdigit() and len(t) <= _MAX_LENGTH_DIGITS for t in tokens):
-        raise RequestRefusedError(StatusCode.BAD_REQUEST)
-    if len({int(t) for t in tokens}) != 1:
-        raise RequestRefusedError(StatusCode.BAD_REQUEST)
-    return int(tokens[0])
+            values.append(value)
+    try:
+        return agreed_length(values) or 0
+    except HttpParseError as exc:
+        raise RequestRefusedError(StatusCode.BAD_REQUEST) from exc
 
 
 def _read_request(conn: socket.socket) -> str:

@@ -113,6 +113,11 @@ differently -- the trick behind "request smuggling":
 - A lone carriage return, line feed or NUL byte inside a line -> `400`.
 - An unknown method such as `BREW` -> `501`; `HTTP/2.0` -> `505`.
 
+These rules live in `pynet.http1`, one strict HTTP format that PyWeb shares
+with PyNet's own client. See
+[PyNet: HTTP Messages](https://robcox2910.github.io/pynet/concepts/http-messages/) for the
+reason behind each one.
+
 ## What We Test
 
 - `413` for a too-big `Content-Length`, sent without the body.
