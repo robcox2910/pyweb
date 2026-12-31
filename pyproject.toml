@@ -20,7 +20,7 @@ classifiers = [
 ]
 keywords = ["http", "web-server", "education", "learning"]
 dependencies = [
-    "fromscratch-pynet>=0.2.0",
+    "fromscratch-pynet>=0.3.0",
     "fromscratch-pycrypt>=0.2.0",
 ]
 

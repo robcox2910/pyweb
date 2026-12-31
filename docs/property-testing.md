@@ -42,7 +42,9 @@ and the model checks (more on those below) are in `tests/test_model.py`.
 
 ## A Property from PyWeb
 
-The sorting room is `pyweb/http1.py`. Its `parse_head` turns the bytes
+The sorting room is `pyweb/http1.py`. Its rules live in `pynet.http1`, the
+[HTTP format PyWeb shares with PyNet](https://robcox2910.github.io/pynet/concepts/http-messages/).
+Its `parse_head` turns the bytes
 of a request head into a `RequestHead`: method, target, version and a
 list of headers. So the inspector writes a letter out by hand, posts it,
 and checks the sorting room reads back exactly what they wrote:
@@ -336,10 +338,11 @@ The example tests tried `"abc"`, `"-1"` and `"5 5"`, but nobody thought
 of a blank that isn't a space. The property's strategy makes them on
 purpose.
 
-The fix was to trim only spaces and tabs (in `wants_keep_alive` too):
+The fix was to trim only spaces and tabs (in `wants_keep_alive` too).
+This code has since moved to `pynet.http1`, where PyNet uses it as well:
 
 ```python
-    tokens = [t.strip(_PADDING) for value in lengths for t in value.split(",")]  # was: t.strip()
+    tokens = [t.strip(_PADDING) for value in values for t in value.split(",")]  # was: t.strip()
 ```
 
 where `_PADDING = " \t"`. The shrunk input is now an ordinary example
@@ -388,5 +391,6 @@ Write one new property for PyWeb. Think about `wants_keep_alive` in
 `pyweb/http1.py`. If a request carries a `Connection: close` header,
 should the connection ever stay open, whatever else the head says?
 What's the strategy? (Hint: `request_heads()` plus one extra header.)
-What's the `assert`? Run it and watch it pass. Then break
-`wants_keep_alive` on purpose and watch the inspector find it.
+What's the `assert`? Run it and watch it pass. Then change your extra
+header to `Connection: keep-alive` and watch the inspector find a head
+that breaks the rule.

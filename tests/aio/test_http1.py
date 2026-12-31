@@ -3,7 +3,10 @@
 import math
 
 import pytest
+from pynet import http1 as shared
+from pynet.errors import HTTPError as PyNetHTTPError
 
+from pyweb import http1
 from pyweb.http1 import (
     KNOWN_METHODS,
     STATUS_REASONS,
@@ -34,6 +37,38 @@ DEFAULT_CONNECTIONS = 1_000
 def head(headers: list[tuple[str, str]], version: str = "HTTP/1.1") -> RequestHead:
     """Build a request head with the given headers."""
     return RequestHead("GET", "/", version, headers)
+
+
+class TestSharedFormat:
+    """Test that PyWeb reads and writes HTTP with PyNet's shared format."""
+
+    @pytest.mark.parametrize(
+        ("ours", "theirs"),
+        [
+            ("KNOWN_METHODS", "KNOWN_METHODS"),
+            ("STATUS_REASONS", "STATUS_REASONS"),
+            ("HttpParseError", "HttpParseError"),
+            ("RequestHead", "RequestHead"),
+            ("body_length", "request_body_length"),
+            ("encode_chunk", "encode_chunk"),
+            ("encode_response_head", "encode_response_head"),
+            ("split_target", "split_target"),
+            ("wants_keep_alive", "wants_keep_alive"),
+        ],
+    )
+    def test_names_are_the_shared_ones(self, ours: str, theirs: str) -> None:
+        """Offer PyNet's own objects, not copies that could drift apart."""
+        assert getattr(http1, ours) is getattr(shared, theirs)
+
+    def test_parse_error_is_a_pynet_http_error(self) -> None:
+        """Let code that catches PyNet's HTTPError catch PyWeb's refusals too."""
+        assert issubclass(HttpParseError, PyNetHTTPError)
+
+    def test_max_headers_comes_from_limits(self) -> None:
+        """Pass the server's own header limit on to the shared parser."""
+        with pytest.raises(HttpParseError) as info:
+            parse_head(b"GET / HTTP/1.1\r\nA: 1\r\nB: 2", Limits(max_headers=1))
+        assert info.value.status == HEADER_TOO_LARGE
 
 
 class TestLimits:
@@ -268,6 +303,12 @@ class TestEncoding:
         """Refuse CR, LF and NUL anywhere in the head (response splitting)."""
         with pytest.raises(ValueError, match="CR, LF"):
             encode_response_head(OK, reason, headers)
+
+    @pytest.mark.parametrize("name", ["Content-Length ", "Bad Name", "", "X:Y"])
+    def test_response_head_refuses_bad_names(self, name: str) -> None:
+        """Refuse a header name that is not a token: a lax reader might still obey it."""
+        with pytest.raises(ValueError, match="header name"):
+            encode_response_head(OK, "OK", [(name, "5")])
 
     @pytest.mark.parametrize("status", [99, 600, -1])
     def test_response_head_refuses_odd_status(self, status: int) -> None:

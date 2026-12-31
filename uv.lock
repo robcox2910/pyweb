@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [[package]]
@@ -242,11 +242,11 @@ wheels = [
 
 [[package]]
 name = "fromscratch-pynet"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/70/ee/ae041491adb4ce50d19fbc3d572417151a4ddced76332030a306a7b99cc1/fromscratch_pynet-0.2.0.tar.gz", hash = "sha256:01a040ede10b56b7860e4034a4ee22942a8539ddb60512a77bbb1c99afc6888e", size = 281429, upload-time = "2026-10-26T11:54:50.064Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/14/ec/b8d23cd1a470172a8f1991ab73c5dd305f2528c67b663ef54ce6dade40f1/fromscratch_pynet-0.3.0.tar.gz", hash = "sha256:629622ada05868889e7ade835d096213174895781e7bfe288d952c7ac593cef7", size = 330330, upload-time = "2026-12-31T18:56:30.964Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/2d/53b36eab586a75f972d4e277d91bc64802a0647c803d646ad1302c554e3c/fromscratch_pynet-0.2.0-py3-none-any.whl", hash = "sha256:6cf61a2c756ea17598c091dfc52a7c432a20cbb62a896f08909b1adff8812caa", size = 95331, upload-time = "2026-10-26T11:54:48.526Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/03/827edfb17c33196acaa8d994362159469e24354d098000bb8bd4cfd4b9e2/fromscratch_pynet-0.3.0-py3-none-any.whl", hash = "sha256:d319939451903d0a8ad7f12514cb83e9527520f6004198e93d1700800dcc3e2b", size = 103785, upload-time = "2026-12-31T18:56:29.613Z" },
 ]
 
 [[package]]
@@ -274,7 +274,7 @@ dev = [
 requires-dist = [
     { name = "commitizen", marker = "extra == 'dev'", specifier = ">=4.4.0" },
     { name = "fromscratch-pycrypt", specifier = ">=0.2.0" },
-    { name = "fromscratch-pynet", specifier = ">=0.2.0" },
+    { name = "fromscratch-pynet", specifier = ">=0.3.0" },
     { name = "hypothesis", marker = "extra == 'dev'", specifier = ">=6.170" },
     { name = "pip-audit", marker = "extra == 'dev'", specifier = ">=2.10.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.1" },
